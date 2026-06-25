@@ -1,0 +1,1559 @@
+/* === Global Styles === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body.light {
+  background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+  color: #222;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f1f1f1;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+
+/* === Reusable Container === */
+.dashboard-container , .login-container {
+  background: #ffffff;
+  border-radius: 20px 8px 20px 8px; /* Uneven rounded corners */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 30px;
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* === Heading === */
+h2 {
+  color: #00695c; /* Deep teal */
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* === Login Form === */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.login-form input[type="file"] {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 12px 0px 12px 0px; /* Diagonal shape */
+  transition: border 0.2s ease;
+}
+
+.login-form input:focus {
+  border-color: #00695c;
+  outline: none;
+}
+
+.login-form button {
+  padding: 12px;
+  background-color: #00695c;
+  color: white;
+  border: none;
+  border-radius: 30px; /* Pill shape */
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-form button:hover {
+  background-color: #00897b;
+}
+
+/* === Dashboard Grid === */
+.dashboard-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.dashboard-card {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  width: 260px;
+  padding: 20px;
+  border-radius: 16px 4px 16px 4px; /* Zig-zag shape */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h3 {
+  color: #00695c;
+  margin-bottom: 10px;
+}
+
+.dashboard-card p {
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.dashboard-card button {
+  padding: 10px 16px;
+  background-color: #ff7043;
+  color: #fff;
+  border: none;
+  border-radius: 0px 12px 0px 12px; /* Alternating corners */
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.dashboard-card button:hover {
+  background-color: #ff8a65;
+}
+
+/* === Nominee & Voter List === */
+.voter-list {
+  margin-top: 30px;
+}
+
+.voter-list h3 {
+  color: #00695c;
+  margin-bottom: 10px;
+}
+
+.voter-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.voter-list th,
+.voter-list td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+  border-radius: 10px; /* Rounded table cells */
+}
+
+.voter-list th {
+  background-color: #b2dfdb;
+  color: #004d40;
+}
+
+.voter-list img {
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* === Mobile Responsive === */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dashboard-card {
+    width: 100%;
+  }
+
+  .login-container,
+  .dashboard-container {
+    padding: 20px;
+  }
+}
+/* === Unique Box Backgrounds === */
+
+.login-container {
+  background-color: #fbe9e7; /* Light peach for login */
+}
+
+.dashboard-container {
+  background-color: #e8f5e9; /* Light mint green for admin/user dashboard */
+}
+
+.dashboard-card {
+  background-color: #fffde7; /* Soft yellow for individual cards */
+}
+
+.voter-list {
+  background-color: #e3f2fd; /* Light blue for table section */
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* Admin Dashboard container */
+.admindashboard {
+  background-color: #f1f8e9; /* Light green (already added) */
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* General body background for entire app */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f4f8; /* Light blue-gray */
+}
+
+/* Container for all login forms */
+.login-container {
+  background-color: #ffffff;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* Heading styles */
+.login-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Form styles */
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input field styles */
+.login-form input {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Button styles */
+.login-form button,
+.login-container button {
+  padding: 12px;
+  background-color: #007bff; /* Bootstrap blue */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.login-form button:hover,
+.login-container button:hover {
+  background-color: #0056b3;
+}
+
+/* Voter Login variation (optional) */
+.voter-heading {
+  color: #0056b3;
+}
+
+/* Link styling */
+.login-container a {
+  text-decoration: none;
+}
+.voter-list-container {
+  margin-top: 30px;
+  background: #e3f2fd;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.voter-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.voter-table th,
+.voter-table td {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.voter-table th {
+  background-color: #b2dfdb;
+  color: #004d40;
+}
+
+.voter-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+
+
+.dashboard-container-addvoter {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f9f9ff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.dashboard-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  word-wrap: break-word;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 2px solid #cccccc;
+  padding: 20px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 18px;
+}
+
+th {
+  background-color: #ddeeff;
+  color: #222;
+}
+
+td input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 16px;
+  margin: 2px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #4caf50;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #388e3c;
+}
+
+button + button {
+  background-color: #f44336;
+}
+
+button + button:hover {
+  background-color: #d32f2f;
+}
+
+@media screen and (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  th, td {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  tr {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+  }
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+}
+
+.navbar {
+  display: flex;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #00796b;
+  font-weight: bold;
+}
+
+.dashboard-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+  text-align: center;
+  color: #00695c;
+  margin-bottom: 25px;
+}
+
+.login-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.login-form button {
+  background-color: #00796b;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.login-form button:hover {
+  background-color: #004d40;
+}
+
+.voter-table, .nominee-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  margin-top: 30px;
+}
+
+.voter-table th, .voter-table td,
+.nominee-table th, .nominee-table td {
+  padding: 16px 20px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+.voter-table th, .nominee-table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.action-button {
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.action-button:hover {
+  background-color: #1976d2;
+}
+
+
+
+.form-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #0056b3;
+}
+
+
+
+.select-button {
+  background-color: #007bff;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+
+
+/* === Nominee Voting Cards === */
+/* === Nominee Table (styled like Voter Table) === */
+.nominee-list-container {
+  margin-top: 30px;
+  background: #e3f2fd;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nominee-table {
+  width: 100%;
+  border-collapse: collapse;
+  word-wrap: break-word;
+  table-layout: fixed;
+}
+
+.nominee-table th,
+.nominee-table td {
+  border: 1px solid #ccc;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.nominee-table th {
+  background-color: #ffe0b2; /* Soft orange */
+  color: #4e342e; /* Rich brown */
+}
+
+.nominee-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.nominee-table img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Nominee delete button */
+.nominee-table button {
+  padding: 6px 12px;
+  background-color: #e53935;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nominee-table button:hover {
+  background-color: #c62828;
+}
+
+
+
+.logout-button {
+  background-color: #d32f2f;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.logout-button:hover {
+  background-color: #b71c1c;
+}
+
+/* ==============================
+   Print Button Styling
+   ============================== */
+
+.print-btn {
+  margin-top: 15px;
+  padding: 12px 26px;
+  background: linear-gradient(135deg, #2196F3, #1976D2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  
+}
+
+.print-btn:hover {
+  background: linear-gradient(135deg, #1976D2, #0d47a1);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.print-btn:active {
+  transform: scale(0.97);
+}
+
+/* Hide button when printing */
+@media print {
+  .print-btn {
+    display: none;
+  }
+}
+
+/* Clear Results Button */
+.clear-btn {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.clear-btn:hover {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  transform: scale(1.05);
+}
+
+/* Hide during printing */
+@media print {
+  .clear-btn {
+    display: none;
+  }
+}
+
+
+/* Container for whole result page */
+.results-container {
+  text-align: center;
+  margin-top: 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading styling */
+.results-container h2 {
+  font-size: 28px;
+  color: #005f56;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Paragraphs and records */
+.results-container p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* Button container - aligns side by side */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Common button styles */
+.results-btn {
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+.results-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Specific button colors */
+.print-btn {
+  background: linear-gradient(to right, #007bff, #0056d2);
+}
+
+.clear-btn {
+  background: linear-gradient(to right, #e74c3c, #c0392b);
+}
+
+
+/* === Dark / Light Mode Backgrounds === */
+.light .dashboard{ 
+  background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+  color: #222;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.dark .dashboard{
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f1f1f1;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+
+/* === Floating Toggle Button === */
+.mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius:50% ;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Button in Light Mode */
+.light-btn {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.light-btn:hover {
+  background: #f0f0f0;
+}
+
+/* Button in Dark Mode */
+.dark-btn {
+  background: #333;
+  color: #f1f1f1;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.15);
+}
+.dark-btn:hover {
+  background: #444;
+}
+
+
+
+/* ==============================
+   Login Container
+   ============================== */
+.light .login-container {
+  background-color: #fbe9e7; /* Peach in light mode */
+  color: #222;
+}
+
+.dark .login-container {
+  background-color: #6a8491; /* Dark slate */
+  color: #f1f1f1;
+}
+
+/* ==============================
+   Dashboard Cards
+   ============================== */
+.light .dashboard-card {
+  background-color: #fffde7; /* Soft yellow */
+  color: #222;
+}
+
+.dark .dashboard-card {
+  background-color: #37474f; /* Dark gray */
+  color: #f1f1f1;
+  border: 1px solid #c98e8e;
+}
+
+/* ==============================
+   Voter & Nominee Lists
+   ============================== */
+.light .voter-list,
+.light .nominee-list-container {
+  background-color: #e3f2fd; /* Light blue */
+  color: #222;
+}
+
+.dark .voter-list,
+.dark .nominee-list-container {
+  background-color: #263238; /* Dark slate */
+  color: #f1f1f1;
+}
+
+/* Table Styles */
+.light .voter-table th,
+.light .nominee-table th {
+  background-color: #b2dfdb;
+  color: #004d40;
+}
+
+.dark .voter-table th,
+.dark .nominee-table th {
+  background-color: #455a64;
+  color: #e0f2f1;
+}
+
+.light .voter-table td,
+.light .nominee-table td {
+  background-color: #fff;
+  color: #222;
+}
+
+.dark .voter-table td,
+.dark .nominee-table td {
+  background-color: #37474f;
+  color: #f1f1f1;
+}
+
+/* ==============================
+   Buttons
+   ============================== */
+.light button,
+.light .action-button,
+.light .select-button,
+.light .vote-button,
+.light .results-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.dark button,
+.dark .action-button,
+.dark .select-button,
+.dark .vote-button,
+.dark .results-btn {
+  background-color: #0288d1;
+  color: #f1f1f1;
+}
+
+/* Hover effects */
+.light button:hover {
+  background-color: #0056b3;
+}
+
+.dark button:hover {
+  background-color: #0277bd;
+}
+
+/* Special buttons */
+.light .logout-button { background-color: #d32f2f; }
+.dark .logout-button { background-color: #b71c1c; }
+
+.light .clear-btn { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.dark .clear-btn { background: linear-gradient(135deg, #ff6659, #d32f2f); }
+
+/* ==============================
+   Receipt & Result Containers
+   ============================== */
+.light .receipt {
+  background-color: #e8f5e9;
+  color: #222;
+}
+
+.dark .receipt {
+  background-color: #1b5e20;
+  color: #f1f1f1;
+}
+
+.light .results-container {
+  color: #222;
+}
+
+.dark .results-container {
+  color: #f1f1f1;
+}
+
+
+/* ==============================
+   Dashboard Cards Text Visibility
+   ============================== */
+.light .dashboard-card h3,
+.light .dashboard-card p {
+  color: #222; /* Dark text in light mode */
+}
+
+.dark .dashboard-card h3,
+.dark .dashboard-card p {
+  color: #f1f1f1; /* Light text in dark mode */
+}
+.dark .dashboard-card button {
+  background-color: #29b6f6; /* Brighter cyan */
+  color: #000; /* Black text for contrast */
+}
+
+.dark .dashboard-card button:hover {
+  background-color: #03a9f4;
+}
+
+
+/* ==============================
+   Form Inputs
+   ============================== */
+.light input,
+.light textarea {
+  background-color: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+}
+
+.dark input,
+.dark textarea {
+  background-color: #37474f; /* Dark input background */
+  color: #f1f1f1;           /* Light text */
+  border: 1px solid #90a4ae;
+}
+
+/* Placeholder text */
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #666;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #cfd8dc;
+}
+
+
+.light input:focus,
+.light textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.dark input:focus,
+.dark textarea:focus {
+  border-color: #0288d1;
+  outline: none;
+}
+
+
+/* Make labels visible in dark mode */
+body.dark .form label {
+  color: #0e0b0b;
+}
+
+
+/* === Voter Voting Page Styles === */
+.voting-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+}
+
+.nominee-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.nominee-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 350px;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.nominee-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.nominee-card.selected {
+  border: 3px solid #28a745; /* Green border when selected */
+  box-shadow: 0px 6px 20px rgba(40, 167, 69, 0.5);
+}
+
+.nominee-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.nominee-name {
+  margin-top: 15px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+}
+
+.nominee-pitch {
+  margin-top: 8px;
+  font-size: 1rem;
+  text-align: center;
+  color: #555;
+}
+
+.vote-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #007bff;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.vote-btn:hover {
+  background: #0056b3;
+}
+
+/* === Dark Mode === */
+body.dark .voting-page {
+  background: linear-gradient(135deg, #1a1a1a, #333);
+}
+
+body.dark .nominee-card {
+  background: #222;
+  color: #f1f1f1;
+}
+
+body.dark .nominee-card.selected {
+  border: 3px solid #28a745;
+  box-shadow: 0px 6px 20px rgba(40, 167, 69, 0.5);
+}
+
+body.dark .nominee-name,
+body.dark .nominee-pitch {
+  color: #f1f1f1;
+}
+
+body.dark .vote-btn {
+  background: #28a745;
+}
+
+body.dark .vote-btn:hover {
+  background: #1e7e34;
+}
+
+/* === Receipt Section === */
+.receipt {
+  margin-top: 40px;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+body.light .receipt {
+  background: #e8f5e9;
+  color: #222;
+}
+
+body.dark .receipt {
+  background: #1b5e20;
+  color: #f1f1f1;
+}
+
+.receipt h3 {
+  margin-bottom: 15px;
+}
+
+.receipt p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+/* === Buttons on Receipt === */
+.print-btn,
+.back-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.print-btn {
+  background: #4caf50;
+  color: #fff;
+}
+
+.print-btn:hover {
+  background: #43a047;
+}
+
+.back-btn {
+  background: #ff7043;
+  color: #fff;
+  margin-left: 10px;
+}
+
+.back-btn:hover {
+  background: #e64a19;
+}
+
+
+
+/* === Receipt Page === */
+.receipt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Card */
+.receipt-card {
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+  margin: 20px 0;
+  width: 350px;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+/* Light Mode */
+body.light .receipt-container {
+  background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+  color: #222;
+}
+
+body.light .receipt-card {
+  background: #ffffff;
+  color: #222;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Mode */
+body.dark .receipt-container {
+  background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+  color: #f1f1f1;
+}
+
+body.dark .receipt-card {
+  background: #2d2d2d;
+  color: #f1f1f1;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* QR Code Box */
+.qr-code {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.05);
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+body.dark .qr-code {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Action Buttons */
+.receipt-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.receipt-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+body.light .receipt-actions button {
+  background: #007bff;
+  color: #fff;
+}
+
+body.light .receipt-actions button:hover {
+  background: #0056b3;
+}
+
+body.dark .receipt-actions button {
+  background: #4a90e2;
+  color: #fff;
+}
+
+body.dark .receipt-actions button:hover {
+  background: #1e70c1;
+}
+
+/* ========= Add Nominee Preview Page ========= */
+.add-nominee-preview-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff; /* White box */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+
+/* Heading */
+.add-nominee-preview-container h2 {
+  text-align: center;
+  color: #00695c; /* Teal heading */
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Form */
+.add-nominee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Label */
+.add-nominee-form label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+/* Inputs & Textarea */
+.add-nominee-form input,
+.add-nominee-form textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #37474f; /* Dark input box */
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.add-nominee-form input::placeholder,
+.add-nominee-form textarea::placeholder {
+  color: #cfd8dc; /* Light grey placeholder */
+}
+
+/* File input */
+.add-nominee-form input[type="file"] {
+  background: #37474f;
+  padding: 6px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+/* Button */
+.add-nominee-form button {
+  background: #0288d1; /* Blue button */
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.add-nominee-form button:hover {
+  background: #0277bd; /* Darker blue on hover */
+}
+
+/* ========================
+   Nominee Preview (Cards)
+   ======================== */
+.nominee-preview {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.nominee-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.nominee-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 15px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.nominee-card:hover {
+  transform: translateY(-5px);
+}
+
+.nominee-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.nominee-card h3 {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.nominee-card p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+/* ========================
+   Action Buttons
+   ======================== */
+.next-btn {
+  padding: 10px 20px;
+  cursor: pointer;
+  background-color: #0088FE;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: background 0.3s;
+margin-left: 370px;
+}
+
+.next-btn:hover {
+  background-color: #0066cc;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #a71d2a;
+}
+
+
+.nominee-management-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Add Nominee Section */
+.add-nominee-section {
+  max-width: 500px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  margin-left: 250px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+
+.add-nominee-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.add-nominee-form input,
+.add-nominee-form button {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-nominee-form button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-nominee-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Nominee List Section */
+.nominee-list-section h2 {
+  margin-bottom: 15px;
+}
+
+/* Table Container */
+.nominee-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.nominee-table {
+  width: 120%;
+  min-width: 900px;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.nominee-table th,
+.nominee-table td {
+  padding: 14px 18px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.nominee-table th {
+  background-color: #007bff;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nominee-table tr:nth-child(even) {
+  background-color: #f3f3f3;
+}
+
+.nominee-table tr:hover {
+  background-color: #e1f0ff;
+}
+
+.nominee-table img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.nominee-table button {
+  padding: 6px 12px;
+  margin: 2px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nominee-table button:first-child {
+  background-color: #28a745;
+  color: white;
+}
+
+.nominee-table button:last-child {
+  background-color: #dc3545;
+  color: white;
+}
+
+.nominee-table button:hover {
+  opacity: 0.85;
+}
